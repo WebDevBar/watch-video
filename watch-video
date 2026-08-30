@@ -46,6 +46,7 @@ import re
 import shutil
 import subprocess
 import sys
+from functools import lru_cache
 from datetime import datetime
 from pathlib import Path
 import json
@@ -100,6 +101,24 @@ def run(cmd, **kw):
 
 def have(binary):
     return shutil.which(binary) is not None
+
+
+@lru_cache(maxsize=1)
+def fps_mode_args():
+    """Ask this ffmpeg which frame-rate flag it takes, rather than guessing from a version string.
+
+    ffmpeg 9 REMOVED `-vsync` ("Unrecognized option 'vsync'"), and `-fps_mode` only arrived in
+    5.1 - so neither flag alone covers the builds in the wild, and distro version strings
+    ("n5.1.2", "4.4.2-0ubuntu0.22.04.1") are not worth parsing. One throwaway encode of a null
+    source settles it.
+    """
+    probe = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error",
+         "-f", "lavfi", "-i", "nullsrc=s=16x16:d=0.04",
+         "-fps_mode", "vfr", "-f", "null", "-"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    return ["-fps_mode", "vfr"] if probe.returncode == 0 else ["-vsync", "vfr"]
 
 
 def slugify(text):
@@ -176,7 +195,7 @@ def extract_frames(video, frames_dir, periodic, scene_threshold):
     with open(info_log, "w") as log:
         subprocess.run(
             ["ffmpeg", "-hide_banner", "-loglevel", "info", "-i", str(video),
-             "-vf", select, "-vsync", "vfr", "-q:v", "2",
+             "-vf", select, *fps_mode_args(), "-q:v", "2",
              str(frames_dir / "%06d.jpg")],
             check=True, stderr=log,
         )
