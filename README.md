@@ -85,12 +85,13 @@ python3 scripts/setup.py --check  # verify only, no install
 | **macOS** | ✅ Supported | `setup.py` uses Homebrew; all deps available. All paths are POSIX. |
 | **Windows** (incl. Claude CLI in PowerShell) | ✅ Supported — local-file path verified on Windows 11 | The plugin invokes the tool through **`uv run`** (the one required dep), so it does **not** depend on a `python3` on PATH, and all paths use `pathlib`. `uv`, `ffmpeg`, `tesseract`, `yt-dlp`, and `faster-whisper` all have Windows builds (`setup.py` uses `winget`). Two caveats: (1) run the bare CLI as `uv run --script watch-video …` — the `./watch-video` shebang form is POSIX-only; (2) the **dev** scripts `tests/*.sh` and `scripts/build-skill.sh` are Bash, so they need **Git Bash or WSL** (end users don't run these). |
 
-> **Windows status (1.1.2).** A full local-file run — acquire, frames, dedupe, whisper,
-> OCR — was verified on Windows 11 with ffmpeg 9.0.1, uv 0.12.7 and tesseract 5.5.3. The
-> **URL/`yt-dlp` path and the cookie options have not been exercised on Windows**, and
-> macOS is still not maintainer-smoke-tested. **If you hit any issue on Windows (or
-> macOS), please [open an issue](https://github.com/WebDevBar/watch-video/issues) and
-> we'll try to address it.**
+> **Windows status (1.1.2).** Verified on Windows 11 with ffmpeg 9.0.1, uv 0.12.7 and
+> tesseract 5.5.3, on **both** paths: a local file, and a YouTube URL through `yt-dlp`
+> (download, format merge, frames, whisper, OCR). Only the **cookie options**
+> (`--cookies-from-browser`, `--cookies`) remain unexercised there, and macOS is still
+> not maintainer-smoke-tested. **If you hit any issue on Windows (or macOS), please
+> [open an issue](https://github.com/WebDevBar/watch-video/issues) and we'll try to
+> address it.**
 
 ### A. As a Claude Code plugin (recommended for agents)
 
