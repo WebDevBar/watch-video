@@ -3,6 +3,12 @@ on:
   push:
     # `claude plugin tag` creates `<name>--v<version>`; also accept plain `v*`.
     tags: ["*--v*", "v*"]
+# The repo default for GITHUB_TOKEN is read-only, so the release step got a bare 403
+# ("Resource not accessible by integration") and NO release has ever been produced -
+# v1.1.1 was tagged and silently published nothing. Ask for write here explicitly.
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
