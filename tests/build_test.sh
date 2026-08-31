@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
+command -v zip >/dev/null   || { echo "SKIP build: zip missing"; exit 0; }
+command -v unzip >/dev/null || { echo "SKIP build: unzip missing"; exit 0; }
 OUT="$(mktemp -d)"; trap 'rm -rf "$OUT"' EXIT
 bash "$HERE/scripts/build-skill.sh" "$OUT/watch.skill" >/dev/null 2>&1
 test -f "$OUT/watch.skill" || { echo "FAIL: bundle not produced"; exit 1; }

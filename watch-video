@@ -1,6 +1,6 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.10,<3.13"
+# requires-python = ">=3.10"
 # dependencies = [
 #   "faster-whisper>=1.1.0",
 #   "yt-dlp>=2025.1.1",
@@ -52,7 +52,7 @@ from pathlib import Path
 import json
 from datetime import datetime, timezone, timedelta
 
-WATCH_VIDEO_VERSION = "1.1.1"
+WATCH_VIDEO_VERSION = "1.1.2"
 
 
 def write_manifest(out_dir, source, downloaded_name=None):
