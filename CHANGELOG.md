@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.3 — 2026-08-31
+- **Fix: the version constant lagged the manifests.** `WATCH_VIDEO_VERSION` still said
+  `1.1.1` while the plugin shipped as 1.1.2, so every output folder's `.watch-video.json`
+  recorded the wrong version.
+- **Python ceiling lifted** from `>=3.10,<3.13` to `>=3.10`. `ctranslate2` 4.8.1 publishes
+  3.13/3.14 wheels and `faster-whisper` 1.2.1 declares no upper bound; the CLI and the
+  transcribe test were both run under Python 3.13 to confirm.
+- **Transcription is now verified on Windows** — the faster-whisper path was the last one
+  never exercised there. Suite on Windows 11: 17 pass, 2 skip, 0 fail.
+- **Two Windows-only test failures fixed** (dev-only; no user-facing change):
+  `wrapper_test.sh` compared the wrapper's resolved native path against a POSIX `$TMP`, so
+  it always failed under Git Bash; `build_test.sh` died with rc=127 where `zip` is absent
+  and now SKIPs like the other prereq-guarded tests.
+
 ## 1.1.2 — 2026-08-30
 - **Fix: frame extraction failed on ffmpeg 9** with `Unrecognized option 'vsync'`. ffmpeg 9
   removed `-vsync`, which every run passed unconditionally, so the tool died at the frames

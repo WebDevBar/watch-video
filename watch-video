@@ -52,7 +52,7 @@ from pathlib import Path
 import json
 from datetime import datetime, timezone, timedelta
 
-WATCH_VIDEO_VERSION = "1.1.2"
+WATCH_VIDEO_VERSION = "1.1.3"
 
 
 def write_manifest(out_dir, source, downloaded_name=None):

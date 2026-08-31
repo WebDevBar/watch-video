@@ -19,7 +19,7 @@ agent runs it for you and reads the result).
 > **Everything runs locally** — `yt-dlp` + `ffmpeg` + `faster-whisper` + `tesseract`.
 > No video or audio is sent to any cloud service. This is the whole point: recordings
 > often contain private or financial data.
-> Version: **1.1.2** · License: MIT
+> Version: **1.1.3** · License: MIT
 
 ---
 
@@ -85,7 +85,7 @@ python3 scripts/setup.py --check  # verify only, no install
 | **macOS** | ✅ Supported | `setup.py` uses Homebrew; all deps available. All paths are POSIX. |
 | **Windows** (incl. Claude CLI in PowerShell) | ✅ Supported — local-file path verified on Windows 11 | The plugin invokes the tool through **`uv run`** (the one required dep), so it does **not** depend on a `python3` on PATH, and all paths use `pathlib`. `uv`, `ffmpeg`, `tesseract`, `yt-dlp`, and `faster-whisper` all have Windows builds (`setup.py` uses `winget`). Two caveats: (1) run the bare CLI as `uv run --script watch-video …` — the `./watch-video` shebang form is POSIX-only; (2) the **dev** scripts `tests/*.sh` and `scripts/build-skill.sh` are Bash, so they need **Git Bash or WSL** (end users don't run these). |
 
-> **Windows status (1.1.2).** Verified on Windows 11 with ffmpeg 9.0.1, uv 0.12.7 and
+> **Windows status (1.1.3).** Verified on Windows 11 with ffmpeg 9.0.1, uv 0.12.7 and
 > tesseract 5.5.3, on **both** paths: a local file, and a YouTube URL through `yt-dlp`
 > (download, format merge, frames, whisper, OCR). Only the **cookie options**
 > (`--cookies-from-browser`, `--cookies`) remain unexercised there, and macOS is still
